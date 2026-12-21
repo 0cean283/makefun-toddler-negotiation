@@ -1,15 +1,15 @@
 import os
 
-# Toddler's one-line negotiation, at most 120 characters.
-LINE = "One more story, then I'll sleep so fast you'll think I invented bedtime."
-assert len(LINE) <= 120, len(LINE)
+# A toddler negotiating for one more story, under 120 characters.
+LINE = "One more story, then I sleep like a rock that pays rent."
+assert len(LINE) <= 120, "line too long"
 
-def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+def write_entry():
+    folder = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(folder, exist_ok=True)
+    target = os.path.join(folder, "entry.txt")
+    with open(target, "w", encoding="utf-8") as handle:
+        handle.write(LINE + "\n")
 
 if __name__ == "__main__":
-    main()
+    write_entry()
